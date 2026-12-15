@@ -32,6 +32,8 @@ The figures can be redrawn from the included result files without the data.
 
 ## Limits
 
+The host-time term was added after a first version did poorly on streams built from the test recordings. Parameters were tuned on development recordings only, but the design was not blind to the test set, so the correlation results are exploratory until repeated on new recordings.
+
 The relevance label is a proxy built from technique tags. No analyst took part.
 
 ## Data and licence
