@@ -1,0 +1,10 @@
+{
+ "rules_loaded": 2340,
+ "skipped": {
+  "unsupported syntax": 3,
+  "log source absent from telemetry": 83
+ },
+ "seconds": 421.0558178424835,
+ "events": 1542354,
+ "alerts": 12190
+}

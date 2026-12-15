@@ -1,0 +1,15 @@
+rank,score,alerts,hosts,tactics,techniques,rules
+1,0.9539652603471466,31,newyork,credential-access discovery execution impact lateral-movement stealth,T1003 T1021 T1059 T1070 T1087 T1201 T1202 T1490 T1531 T1564,Alternate PowerShell Hosts - PowerShell Module | HackTool - Mimikatz Execution | LSASS Access From Non System Account | NTFS Alternate Data Stream | New PowerShell Instance Created | New Root or CA or AuthRoot Certificate to Store
+2,0.9448732653887745,1,scranton,impact,T1490,New Root or CA or AuthRoot Certificate to Store
+3,0.9448732653887745,1,scranton,impact,T1490,New Root or CA or AuthRoot Certificate to Store
+4,0.9153240591308148,178,utica,collection command-and-control credential-access defense-impairment discovery execution exfiltration impact initial-access lateral-movement persistence privilege-escalation resource-development stealth,T1003 T1006 T1021 T1027 T1033 T1036 T1040 T1047 T1048 T1049 T1057 T1059 T1069 T1070 T1078 T1087 T1105 T1112 T1114 T1120 T1140 T1202 T1203 T1204 T1218 T1482 T1490 T1497 T1531 T1546 T1547 T1548 T1556 T1564 T1574 T1588 T1685 T1686,Alternate PowerShell Hosts - PowerShell Module | Alternate PowerShell Hosts Pipe | Amsi.DLL Loaded Via LOLBIN Process | Bypass UAC Using DelegateExecute | Change PowerShell Policies to an Insecure Level | CurrentVersion Autorun Keys Modification
+5,0.5703113274837966,15,scranton,execution impact lateral-movement persistence privilege-escalation stealth,T1021 T1059 T1098 T1136 T1202 T1531,A Member Was Added to a Security-Enabled Global Group | Local User Creation | New PowerShell Instance Created | New User Created Via Net.EXE | Remote PowerShell Session Host Process (WinRM) | Remote PowerShell Sessions Network Connections (WinRM)
+6,0.4646411965401555,9,newyork,discovery execution impact lateral-movement stealth,T1021 T1059 T1087 T1531,Alternate PowerShell Hosts - PowerShell Module | New PowerShell Instance Created | PSScriptPolicyTest Creation By Uncommon Process | PowerShell Core DLL Loaded By Non PowerShell Process | Suspicious WSMAN Provider Image Loads | Uncommon Connection to Active Directory Web Services
+7,0.04553620060573174,2,nashua,credential-access execution privilege-escalation,T1003 T1059,Elevated System Shell Spawned From Uncommon Parent Location | Potentially Suspicious AccessMask Requested From LSASS
+8,0.014956759866327529,2,scranton,credential-access execution privilege-escalation,T1003 T1059,Elevated System Shell Spawned From Uncommon Parent Location | Potentially Suspicious AccessMask Requested From LSASS
+9,0.0007758354974491966,5,newyork,impact,T1531,User Logoff Event
+10,0.0007205925157157802,4,newyork,impact,T1531,User Logoff Event
+11,0.0007205925157157802,3,newyork,impact,T1531,User Logoff Event
+12,0.0006213079089969998,1,newyork,impact,T1531,User Logoff Event
+13,0.0006213079089969998,1,newyork,impact,T1531,User Logoff Event
+14,0.0006213079089969998,1,scranton,impact,T1531,User Logoff Event
