@@ -20,10 +20,10 @@ pip install -r requirements.txt
 bash scripts/fetch_data.sh data
 cd src && PYTHONPATH=. python test_engine.py
 PYTHONPATH=. python extract_alerts.py ../data ../results      # about 8 minutes on 2 cores; alerts.pkl is included
-PYTHONPATH=. python extract_evtx.py ../data ../results/alerts_evtx.pkl
-PYTHONPATH=. python develop_v2.py      # development only: writes the model and settings
-PYTHONPATH=. python confirm_v2.py      # the single confirmation run
-PYTHONPATH=. python report_v2.py ../data && cd ..
+PYTHONHASHSEED=0 PYTHONPATH=. python extract_evtx.py ../data ../results/alerts_evtx.pkl
+PYTHONHASHSEED=0 PYTHONPATH=. python develop_v2.py      # development only: writes the model and settings
+PYTHONHASHSEED=0 PYTHONPATH=. python confirm_v2.py      # the single confirmation run
+PYTHONHASHSEED=0 PYTHONPATH=. python report_v2.py ../data && cd ..
 python src/figures.py
 ```
 
