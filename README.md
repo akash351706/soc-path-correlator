@@ -2,15 +2,16 @@
 
 Code and results for the manuscript *Explainable AI-Driven Security Event Correlation, Attack-Path Reconstruction and Incident Prioritisation for Intelligent SOC Operations* (not yet peer reviewed).
 
-Runs Sigma rules over recorded Windows attacks, groups alerts with a hybrid graph, and ranks incidents with an explained model.
+Runs Sigma rules over recorded Windows attacks, links alerts into incidents with a learned pairwise model, and ranks incidents with an explained model.
 
-| Result | Value |
-|---|---|
-| Pairwise F1, 2 min to 120 min windows | 0.550 to 0.802 |
-| Average precision of incident ranking | 0.872 (severity sum: 0.837) |
-| APT29 plan techniques with an alert | 20 of 39 (day 1), 22 of 39 (day 2) |
+| Mean pairwise F1 | Development (cross-validated) | Unseen collection (one frozen run) |
+|---|---|---|
+| Learned linker | 0.766 | 0.844 |
+| Additive graph (version 1) | 0.694 | 0.828 |
+| Host + time gap | 0.655 | 0.741 |
+| Any shared process or logon | 0.549 | 0.857 |
 
-At 15 and 30 minute windows a simple host-and-time rule is equal or better. Rarity weighting did not help.
+The linker does not beat the shared-entity rule on the unseen collection. It is the only method near the best on both.
 
 ## Reproduce
 
@@ -19,7 +20,10 @@ pip install -r requirements.txt
 bash scripts/fetch_data.sh data
 cd src && PYTHONPATH=. python test_engine.py
 PYTHONPATH=. python extract_alerts.py ../data ../results      # about 8 minutes on 2 cores; alerts.pkl is included
-PYTHONPATH=. python experiment.py ../results/alerts.pkl ../data ../results && cd ..
+PYTHONPATH=. python extract_evtx.py ../data ../results/alerts_evtx.pkl
+PYTHONPATH=. python develop_v2.py      # development only: writes the model and settings
+PYTHONPATH=. python confirm_v2.py      # the single confirmation run
+PYTHONPATH=. python report_v2.py ../data && cd ..
 python src/figures.py
 ```
 
@@ -27,12 +31,13 @@ The figures can be redrawn from the included result files without the data.
 
 ## Files
 
-- `src/sigma_engine.py` rule evaluator; `src/extract_alerts.py` events to alerts; `src/correlate.py` graph and baselines; `src/experiment.py` all experiments
+- `src/sigma_engine.py` rule evaluator; `src/extract_alerts.py` events to alerts; `src/linker.py` learned linker; `src/correlate.py` version 1 and baselines; `src/develop_v2.py`, `src/confirm_v2.py`, `src/report_v2.py` experiments; `src/experiment.py` the earlier version 1 study, kept for the record
+- `results/v2_frozen_before_evtx.sha256`: hashes recorded before the confirmation run
 - `results/` every number in the paper; `figures/` the paper figures; `scripts/fetch_data.sh` public data at fixed commits
 
 ## Limits
 
-The host-time term was added after a first version did poorly on streams built from the test recordings. Parameters were tuned on development recordings only, but the design was not blind to the test set, so the correlation results are exploratory until repeated on new recordings.
+Version 1 was not blind to its test recordings, so all Security-Datasets recordings are treated as development data and the linker was confirmed on a separate collection.
 
 The relevance label is a proxy built from technique tags. No analyst took part.
 

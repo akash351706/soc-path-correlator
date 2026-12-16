@@ -1,0 +1,183 @@
+{
+ "evtx_files": 278,
+ "evtx_with_alert": 188,
+ "evtx_used": 93,
+ "evtx_alerts": 788,
+ "settings": {
+  "learned": [
+   0.4,
+   0.3,
+   0.0
+  ],
+  "host_time": [
+   60.0,
+   0.0,
+   0.0
+  ],
+  "hybrid": [
+   0.3,
+   0.3,
+   300.0
+  ]
+ },
+ "F1": {
+  "120": {
+   "Additive graph (version 1)": 0.7639723977405071,
+   "Any shared process or logon": 0.8562576709156672,
+   "Host + time gap": 0.5087486789412731,
+   "Learned linker (proposed)": 0.7978340676901761
+  },
+  "300": {
+   "Additive graph (version 1)": 0.8137075182856425,
+   "Any shared process or logon": 0.8898843521630075,
+   "Host + time gap": 0.6877977256978853,
+   "Learned linker (proposed)": 0.8633258989065525
+  },
+  "900": {
+   "Additive graph (version 1)": 0.8144402754037461,
+   "Any shared process or logon": 0.843058355768676,
+   "Host + time gap": 0.7465342304015868,
+   "Learned linker (proposed)": 0.8460542245004504
+  },
+  "1800": {
+   "Additive graph (version 1)": 0.8504481453666314,
+   "Any shared process or logon": 0.8553175163409424,
+   "Host + time gap": 0.8052669722631977,
+   "Learned linker (proposed)": 0.8523831313396835
+  },
+  "3600": {
+   "Additive graph (version 1)": 0.8564856366907033,
+   "Any shared process or logon": 0.8512654808810197,
+   "Host + time gap": 0.8229010054659273,
+   "Learned linker (proposed)": 0.8415254707131798
+  },
+  "7200": {
+   "Additive graph (version 1)": 0.8664871290153386,
+   "Any shared process or logon": 0.8444814851279743,
+   "Host + time gap": 0.8737950837912298,
+   "Learned linker (proposed)": 0.8642239927903194
+  }
+ },
+ "mean": {
+  "Additive graph (version 1)": {
+   "precision": 0.8734901644906512,
+   "recall": 0.8176950408586525,
+   "F1": 0.8275901837504281,
+   "ARI": 0.7709832691651456,
+   "incidents": 10.833333333333334
+  },
+  "Any shared process or logon": {
+   "precision": 0.9454577385901078,
+   "recall": 0.7988995315624557,
+   "F1": 0.8567108101995479,
+   "ARI": 0.829364981649346,
+   "incidents": 13.295
+  },
+  "Host + time gap": {
+   "precision": 0.7712825154699673,
+   "recall": 0.8275960793047841,
+   "F1": 0.7408406160935166,
+   "ARI": 0.6594598938794575,
+   "incidents": 8.616666666666667
+  },
+  "Learned linker (proposed)": {
+   "precision": 0.9689170603061971,
+   "recall": 0.7865488192022955,
+   "F1": 0.8442244643233936,
+   "ARI": 0.8013854675128883,
+   "incidents": 11.536666666666667
+  }
+ },
+ "pool_bootstrap": {
+  "Additive graph (version 1)": {
+   "diff": 0.02223066429015582,
+   "ci": [
+    -0.08219571978289189,
+    0.12016524814648359
+   ]
+  },
+  "Host + time gap": {
+   "diff": 0.09470779490259268,
+   "ci": [
+    0.030609312005887884,
+    0.14761318453719133
+   ]
+  },
+  "Any shared process or logon": {
+   "diff": -0.008440903973991162,
+   "ci": [
+    -0.13605519011244116,
+    0.09483733489578962
+   ]
+  }
+ },
+ "ranking": {
+  "Alert count": {
+   "AP": 0.8396111439220005,
+   "P5": 0.7870833333333334
+  },
+  "Boosted trees": {
+   "AP": 0.8739262687041188,
+   "P5": 0.8031250000000001
+  },
+  "Logistic model": {
+   "AP": 0.8942718089096652,
+   "P5": 0.8447916666666667
+  },
+  "Maximum severity": {
+   "AP": 0.7868202300258305,
+   "P5": 0.72703125
+  },
+  "Random order": {
+   "AP": 0.7095146394085678,
+   "P5": 0.63546875
+  },
+  "Severity sum": {
+   "AP": 0.8731227269211441,
+   "P5": 0.8288541666666668
+  }
+ },
+ "ranking_base": {
+  "files": 86,
+  "streams": 192,
+  "positive": 0.631838119100137,
+  "incidents": 11.052083333333334
+ },
+ "ranking_p": {
+  "Alert count": 7.468650975287975e-08,
+  "Boosted trees": 0.0031301110359988646,
+  "Maximum severity": 1.1770645336526524e-22,
+  "Random order": 5.50573009993552e-33,
+  "Severity sum": 0.07679642745511404
+ },
+ "apt29_day1": {
+  "alerts": 248,
+  "incidents": 13,
+  "sizes": [
+   82,
+   62,
+   38,
+   20,
+   18,
+   9,
+   5,
+   4
+  ],
+  "hosts_in_largest": 2
+ },
+ "apt29_day2": {
+  "alerts": 254,
+  "incidents": 16,
+  "sizes": [
+   96,
+   55,
+   29,
+   16,
+   16,
+   12,
+   7,
+   6
+  ],
+  "hosts_in_largest": 1
+ }
+}

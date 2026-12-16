@@ -1,0 +1,189 @@
+{
+ "F1": {
+  "120": {
+   "Additive graph (version 1)": 0.5393652519712616,
+   "Any shared process or logon": 0.5368526397341311,
+   "Host + time gap": 0.47152145256910744,
+   "Learned linker (proposed)": 0.6427935378207945
+  },
+  "300": {
+   "Additive graph (version 1)": 0.5809845873573669,
+   "Any shared process or logon": 0.5578210060065407,
+   "Host + time gap": 0.5595958748907701,
+   "Learned linker (proposed)": 0.6926513747871762
+  },
+  "900": {
+   "Additive graph (version 1)": 0.6891733553748435,
+   "Any shared process or logon": 0.541342742410796,
+   "Host + time gap": 0.6735179505031692,
+   "Learned linker (proposed)": 0.7834360455598044
+  },
+  "1800": {
+   "Additive graph (version 1)": 0.7442663585817327,
+   "Any shared process or logon": 0.545397019759873,
+   "Host + time gap": 0.7100209938680392,
+   "Learned linker (proposed)": 0.8095750265208999
+  },
+  "3600": {
+   "Additive graph (version 1)": 0.8010653193183626,
+   "Any shared process or logon": 0.5628050664644053,
+   "Host + time gap": 0.7561841487583422,
+   "Learned linker (proposed)": 0.831961171997242
+  },
+  "7200": {
+   "Additive graph (version 1)": 0.8119429211238222,
+   "Any shared process or logon": 0.5527220718197807,
+   "Host + time gap": 0.7586329414122112,
+   "Learned linker (proposed)": 0.8409222029805967
+  }
+ },
+ "mean": {
+  "Additive graph (version 1)": {
+   "precision": 0.7106988987003384,
+   "recall": 0.7314229470893723,
+   "F1": 0.6944662989545649,
+   "ARI": 0.6177418687570528,
+   "incidents": 14.231666666666667
+  },
+  "Any shared process or logon": {
+   "precision": 0.8432615042276069,
+   "recall": 0.43429303414627074,
+   "F1": 0.5494900910325878,
+   "ARI": 0.4933207276951807,
+   "incidents": 32.105
+  },
+  "Host + time gap": {
+   "precision": 0.7384103813757394,
+   "recall": 0.648027563063749,
+   "F1": 0.6549122270002732,
+   "ARI": 0.5795486843226575,
+   "incidents": 12.601666666666667
+  },
+  "Learned linker (proposed)": {
+   "precision": 0.82755706476517,
+   "recall": 0.7414087822803126,
+   "F1": 0.7668898932777524,
+   "ARI": 0.7168337121916493,
+   "incidents": 11.933333333333334
+  }
+ },
+ "by_fold": {
+  "Additive graph (version 1)": {
+   "0": 0.765,
+   "1": 0.7045,
+   "2": 0.6489,
+   "3": 0.6983,
+   "4": 0.6557
+  },
+  "Any shared process or logon": {
+   "0": 0.6384,
+   "1": 0.6349,
+   "2": 0.4999,
+   "3": 0.4233,
+   "4": 0.5509
+  },
+  "Host + time gap": {
+   "0": 0.7214,
+   "1": 0.7411,
+   "2": 0.6314,
+   "3": 0.5787,
+   "4": 0.6021
+  },
+  "Learned linker (proposed)": {
+   "0": 0.8324,
+   "1": 0.7356,
+   "2": 0.7592,
+   "3": 0.7759,
+   "4": 0.7314
+  }
+ },
+ "ranking": {
+  "Alert count": {
+   "AP": 0.7665496533847371,
+   "P5": 0.6491500000000001
+  },
+  "Boosted trees": {
+   "AP": 0.9350249369677941,
+   "P5": 0.833
+  },
+  "Logistic model": {
+   "AP": 0.9202901918848347,
+   "P5": 0.799
+  },
+  "Maximum severity": {
+   "AP": 0.7767120831954091,
+   "P5": 0.68515
+  },
+  "Random order": {
+   "AP": 0.5413213901362505,
+   "P5": 0.4374
+  },
+  "Severity sum": {
+   "AP": 0.8287026896912612,
+   "P5": 0.72985
+  }
+ },
+ "ranking_by_fold": {
+  "Alert count": {
+   "0": 0.836,
+   "1": 0.778,
+   "2": 0.8299,
+   "3": 0.6059,
+   "4": 0.783
+  },
+  "Boosted trees": {
+   "0": 0.9952,
+   "1": 0.8644,
+   "2": 0.947,
+   "3": 0.8823,
+   "4": 0.9862
+  },
+  "Logistic model": {
+   "0": 0.9767,
+   "1": 0.8498,
+   "2": 0.887,
+   "3": 0.8968,
+   "4": 0.991
+  },
+  "Maximum severity": {
+   "0": 0.8946,
+   "1": 0.6317,
+   "2": 0.7706,
+   "3": 0.7946,
+   "4": 0.7921
+  },
+  "Random order": {
+   "0": 0.6572,
+   "1": 0.4158,
+   "2": 0.5717,
+   "3": 0.4879,
+   "4": 0.574
+  },
+  "Severity sum": {
+   "0": 0.8918,
+   "1": 0.8578,
+   "2": 0.8865,
+   "3": 0.6651,
+   "4": 0.8423
+  }
+ },
+ "base": 0.4357220620796472,
+ "apt29_day1": {
+  "alerts": 248,
+  "incidents": 13,
+  "largest": 82,
+  "detected": 20,
+  "plan": 39,
+  "incidents_for_all": 10,
+  "incidents_for_90": 2
+ },
+ "apt29_day2": {
+  "alerts": 254,
+  "incidents": 16,
+  "largest": 96,
+  "detected": 22,
+  "plan": 39,
+  "incidents_for_all": 9,
+  "incidents_for_90": 2
+ }
+}
