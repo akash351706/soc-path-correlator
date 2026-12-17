@@ -1,0 +1,13 @@
+a5182e199d1a7cdd17c26ff828750a593159bfe2a24363b0b7c41ddc8d55d9ab  develop_v3.py
+9f77bba83aa467ba822dc1ea0601cf5d56bb0ed9eb66565130cff63583d2b5a9  confirm_v3.py
+4321abef22fcf0659113a48e4b6ba1281f11a223e328cc2a399bafff5ff08c05  linker.py
+c6a742571fe5f9d214a271adfb36e7e7bab2a1ef9a5180f49b2630b03a7c45c8  correlate.py
+13e5f117a5407e7c1d8ce8f247a7bd409d1311ebcbb55316f30ffc6ad6151082  ../results/linker_v3.txt
+Thu Dec 17 01:58:26 UTC 2026
+second freeze: minimum alerts lowered from 3 to 2, nothing scored before
+a5182e199d1a7cdd17c26ff828750a593159bfe2a24363b0b7c41ddc8d55d9ab  develop_v3.py
+19d69c1411508ea0fa5822d4220c070b001a7a087fff9c5cd13bfa823224f883  confirm_v3.py
+4321abef22fcf0659113a48e4b6ba1281f11a223e328cc2a399bafff5ff08c05  linker.py
+c6a742571fe5f9d214a271adfb36e7e7bab2a1ef9a5180f49b2630b03a7c45c8  correlate.py
+13e5f117a5407e7c1d8ce8f247a7bd409d1311ebcbb55316f30ffc6ad6151082  ../results/linker_v3.txt
+Thu Dec 17 01:59:12 UTC 2026
