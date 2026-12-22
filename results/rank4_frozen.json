@@ -1,0 +1,46 @@
+{
+ "choice": "Severity sum",
+ "mean_ap": {
+  "Severity sum": 0.8194,
+  "Alert count": 0.7993,
+  "Distinct techniques": 0.7549,
+  "Distinct tactics": 0.7809,
+  "Rarest rule": 0.788,
+  "Distinct rules": 0.8115
+ },
+ "per_collection": {
+  "Security-Datasets": {
+   "Random order": 0.5818,
+   "Severity sum": 0.8539,
+   "Alert count": 0.8041,
+   "Distinct techniques": 0.7678,
+   "Distinct tactics": 0.7836,
+   "Rarest rule": 0.8327,
+   "Distinct rules": 0.8287,
+   "_positive": 0.473,
+   "_streams": 150
+  },
+  "EVTX-ATTACK-SAMPLES": {
+   "Random order": 0.6827,
+   "Severity sum": 0.8726,
+   "Alert count": 0.8382,
+   "Distinct techniques": 0.8043,
+   "Distinct tactics": 0.8307,
+   "Rarest rule": 0.7522,
+   "Distinct rules": 0.8557,
+   "_positive": 0.605,
+   "_streams": 145
+  },
+  "EVTX-to-MITRE-Attack": {
+   "Random order": 0.7374,
+   "Severity sum": 0.7316,
+   "Alert count": 0.7555,
+   "Distinct techniques": 0.6926,
+   "Distinct tactics": 0.7284,
+   "Rarest rule": 0.7791,
+   "Distinct rules": 0.75,
+   "_positive": 0.664,
+   "_streams": 149
+  }
+ }
+}

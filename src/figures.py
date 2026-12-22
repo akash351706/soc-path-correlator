@@ -25,11 +25,15 @@ fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.4), sharey=True, gridspec_kw=dict(w
 fig, ax = plt.subplots(figsize=(3.5, 2.6))
 for d, c, mk in ((1, BLUE, 'o'), (2, ORANGE, 's')): q = pd.read_csv(f'{R}v2_apt29_day{d}_curve.csv'); ax.plot(np.r_[0, q['rank']], np.r_[0, q.coverage], color=c, marker=mk, ms=4, label=f'APT29 day {d}')
 ax.set_xlabel('Incidents reviewed, in ranked order'); ax.set_ylabel('Plan techniques covered'); ax.set_ylim(0, 1); ax.legend(loc='upper left'); fig.savefig(O + 'fig4_apt29.png'); check(fig, O + 'fig4_apt29.png', 3.5)
-# ---- mean F1 of the frozen methods on the three collections
-import json as _j, os as _o, matplotlib.pyplot as _p
-_r = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..'); _L = lambda f: _j.load(open(_r + '/results/' + f)); _V, _K, _T = _L('cv_summary.json')['mean'], _L('confirm_summary.json')['mean'], _L('confirm3_summary.json')
-_p.rcParams.update({'font.size': 8, 'axes.labelsize': 8.5, 'xtick.labelsize': 7.5, 'ytick.labelsize': 8, 'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight'}); _f, _a = _p.subplots(figsize=(6.4, 2.5)); _N = [('Any shared process or logon',) * 2, ('Host + time gap',) * 2, ('Additive graph (version 1)',) * 2, ('Learned linker (proposed)', 'Learned linker, version 2')]; _Q = [('Development', '#6B6B6B', 's'), ('Unseen collection 1', '#C8641B', '^'), ('Unseen collection 2', '#1F4E9E', 'o')]
+# ---- mean F1 of the frozen methods on the four collections (the union rule on the first two from union_check.py, post hoc)
+import json as _j, os as _o, matplotlib.pyplot as _p, pandas as _pd
+_r = _o.path.join(_o.path.dirname(_o.path.abspath(__file__)), '..'); _L = lambda f: _j.load(open(_r + '/results/' + f)); _V, _K, _T, _U = _L('cv_summary.json')['mean'], _L('confirm_summary.json')['mean'], _L('confirm3_summary.json'), _L('confirm4_summary.json')
+_C = _pd.read_csv(_r + '/results/union_check.csv').groupby(['collection', 'method']).F1.mean(); UN = 'Shared entity or host + time gap'
+_p.rcParams.update({'font.size': 8, 'axes.labelsize': 8.5, 'xtick.labelsize': 7.5, 'ytick.labelsize': 8, 'axes.spines.top': False, 'axes.spines.right': False, 'savefig.dpi': 400, 'savefig.bbox': 'tight'}); _f, _a = _p.subplots(figsize=(6.4, 2.9))
+_N = [('Any shared process or logon',) * 2, ('Host + time gap',) * 2, ('Additive graph (version 1)',) * 2, (None, UN), ('Learned linker (proposed)', 'Learned linker, version 2')]
+_Q = [('Development', '#6B6B6B', 's'), ('Unseen 1', '#C8641B', '^'), ('Unseen 2', '#1F4E9E', 'o'), ('Unseen 3', '#2E7D4F', 'D')]
 for _i, (_n, _m) in enumerate(_N):
-    _x = [_V[_n]['F1'], _K[_n]['F1'], _T['main']['mean'][_m]['F1']]; _a.plot([min(_x), max(_x)], [_i, _i], color='#BBBBBB', lw=2, zorder=1)
+    _x = ([_C['development (Security-Datasets)', UN], _C['first unseen (EVTX-ATTACK-SAMPLES)', UN]] if _n is None else [_V[_n]['F1'], _K[_n]['F1']]) + [_T['main']['mean'][_m]['F1'], _U['main']['mean'][_m]['F1']]
+    _a.plot([min(_x), max(_x)], [_i, _i], color='#BBBBBB', lw=2, zorder=1)
     for _v, (_l, _c, _s) in zip(_x, _Q): _a.plot(_v, _i, _s, color=_c, ms=7, label=_l if _i == 0 else None, zorder=2)
-_a.set_yticks(range(4), ['Shared process or logon', 'Host + time gap', 'Additive graph', 'Learned linker']); _a.set_ylim(-.5, 3.5); _a.set_xlim(.5, 1); _a.set_xlabel('Mean pairwise F1 over six window lengths'); _a.legend(frameon=False, ncol=3, loc='lower left', bbox_to_anchor=(-.05, 1)); _f.savefig(_r + '/figures/fig5_collections.png'); _p.close(_f)
+_a.set_yticks(range(5), ['Shared process or logon', 'Host + time gap', 'Additive graph', 'Shared entity or host + time', 'Learned linker']); _a.set_ylim(-.5, 4.5); _a.set_xlim(.45, 1); _a.set_xlabel('Mean pairwise F1 over six window lengths'); _a.legend(frameon=False, ncol=4, loc='lower left', bbox_to_anchor=(-.05, 1)); _f.savefig(_r + '/figures/fig5_collections.png'); _p.close(_f)

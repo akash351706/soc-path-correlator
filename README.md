@@ -4,14 +4,17 @@ Code and results for the manuscript *Explainable AI-Driven Security Event Correl
 
 Runs Sigma rules over recorded Windows attacks, links alerts into incidents with a learned pairwise model, and ranks incidents with an explained model.
 
-| Mean pairwise F1 | Development (cross-validated) | Unseen collection 1 | Unseen collection 2 |
-|---|---|---|---|
-| Learned linker | 0.766 | 0.844 | 0.913 |
-| Additive graph (version 1) | 0.694 | 0.828 | 0.888 |
-| Host + time gap | 0.655 | 0.741 | 0.829 |
-| Any shared process or logon | 0.549 | 0.857 | 0.757 |
+| Mean pairwise F1 | Development (cross-validated) | Unseen 1 | Unseen 2 | Unseen 3 (Splunk) |
+|---|---|---|---|---|
+| Learned linker | 0.766 | 0.844 | 0.913 | 0.642 |
+| Additive graph (version 1) | 0.694 | 0.828 | 0.888 | 0.739 |
+| Host + time gap | 0.655 | 0.741 | 0.829 | 0.689 |
+| Any shared process or logon | 0.549 | 0.857 | 0.757 | 0.812 |
+| Shared entity or host + time gap | 0.619* | 0.775* | 0.869 | 0.887 |
 
-The linker was frozen before either unseen collection was read. Its lead over version 1 is not significant on unseen data. Retraining on two collections (version 3) gave no clear gain and was worse when many activities are single alerts. The incident ranking model is no better than random order on unseen collection 2.
+\* computed after the third test (`src/union_check.py`).
+
+The linker was frozen before any unseen collection was read. It is best on short captures and worst on the third collection, whose activities last minutes to hours; no method is best everywhere, and the union rule has the best worst case. Incident ranking: a learned ranking failed on unseen 2; the sum of severities, fixed in advance (`results/rank4_frozen.json`), raised average precision from 0.56 to 0.67 on unseen 3. Hashes taken before the third run: `results/v4_frozen_before_splunk.sha256`.
 
 ## Reproduce
 
@@ -26,7 +29,11 @@ PYTHONHASHSEED=0 PYTHONPATH=. python confirm_v2.py      # the single confirmatio
 PYTHONHASHSEED=0 PYTHONPATH=. python extract_mitre.py ../data ../results/alerts_mitre.pkl
 PYTHONHASHSEED=0 PYTHONPATH=. python develop_v3.py      # retraining study
 PYTHONHASHSEED=0 PYTHONPATH=. python confirm_v3.py freeze && PYTHONHASHSEED=0 PYTHONPATH=. python confirm_v3.py run && PYTHONHASHSEED=0 PYTHONPATH=. python confirm_v3_extra.py
-PYTHONHASHSEED=0 PYTHONPATH=. python report_v2.py ../data && cd ..
+PYTHONHASHSEED=0 PYTHONPATH=. python report_v2.py ../data
+# third collection: Splunk attack_data commit 5950536c63, selection in results (see extract_splunk.py)
+PYTHONHASHSEED=0 PYTHONPATH=. python extract_splunk.py ../data ../results/alerts_splunk.pkl
+PYTHONHASHSEED=0 PYTHONPATH=. python rank4.py develop && PYTHONHASHSEED=0 PYTHONPATH=. python confirm4.py && PYTHONHASHSEED=0 PYTHONPATH=. python rank4.py confirm
+PYTHONHASHSEED=0 PYTHONPATH=. python union_check.py && cd ..
 python src/figures.py
 ```
 

@@ -1,0 +1,24 @@
+{
+ "choice": "Severity sum",
+ "streams": 198,
+ "positive": 0.5003628602471218,
+ "incidents": 26.075757575757574,
+ "mean_ap": {
+  "Random order": 0.5592,
+  "Severity sum": 0.6693,
+  "Alert count": 0.66,
+  "Distinct techniques": 0.7054,
+  "Distinct tactics": 0.7259,
+  "Rarest rule": 0.572,
+  "Distinct rules": 0.7186,
+  "Logistic model": 0.6904
+ },
+ "choice_vs_random": {
+  "diff": 0.11017346446279815,
+  "p": 3.0125513802802173e-13,
+  "ci": [
+   0.08597199949842463,
+   0.13343669647530085
+  ]
+ }
+}
