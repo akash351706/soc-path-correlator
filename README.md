@@ -16,6 +16,8 @@ Runs Sigma rules over recorded Windows attacks, links alerts into incidents with
 
 The linker was frozen before any unseen collection was read. It is best on short captures and worst on the third collection, whose activities last minutes to hours; no method is best everywhere, and the union rule has the best worst case. Leave one collection out (`src/loco.py`, recipe of version 3, nothing tuned on the held-out set): the retrained linker scores 0.629 / 0.879 / 0.930 / 0.713 on development / unseen 1 / unseen 2 / unseen 3, the union rule 0.618 / 0.795 / 0.881 / 0.885.
 
+Duration-aware variants (`src/loco2.py`, same protocol): mean F1 over the four held-out collections 0.776 without timing features, 0.776 with gaps relative to the host alert rate, 0.813 for the linker joined with the shared-entity rule (union rule 0.795). Background alerts: the Sigma rules raise no alert on the NextronSystems evtx-baseline Windows 10 goodware logs (`src/extract_benign.py`).
+
 Incident ranking: a learned ranking failed on unseen 2; the sum of severities, fixed in advance (`results/rank4_frozen.json`), raised average precision from 0.56 to 0.67 on unseen 3. Hashes taken before the third run: `results/v4_frozen_before_splunk.sha256`.
 
 ## Reproduce
